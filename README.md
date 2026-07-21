@@ -146,8 +146,8 @@ This project is Phase 2 of a four-phase LLM security portfolio.
 |---|---|---|---|
 | Phase 1 | [py-prompt-injection](https://github.com/DodiBadshah/py-prompt-injection) | LLM01, LLM02, LLM06, LLM08 (2023-24) | Complete |
 | Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Complete |
-| Phase 3 | py-rag-security | LLM03:2025, LLM08:2025, LLM09:2025 | Planned |
-| Phase 4 | py-llm-load | LLM04:2025, LLM10:2025 | Planned |
+| Phase 3 | py-rag-security | LLM08:2025, LLM09:2025 | Planned |
+| Phase 4 | py-llm-load | LLM10:2025 | Planned |
 
 ### Phase 3: RAG Security Evaluation Framework
 Target repository: `github.com/DodiBadshah/py-rag-security`
@@ -155,18 +155,19 @@ Target repository: `github.com/DodiBadshah/py-rag-security`
 Production RAG pipeline over compliance document corpora with hybrid retrieval,
 Cohere reranking, LLM-as-judge scoring, and Azure Container Apps deployment.
 
-- **LLM03:2025 Supply Chain:** Tests whether poisoned documents injected into the retrieval store surface in model responses
+- **LLM08:2025 Vector and Embedding Weaknesses:** Injects adversarial documents into the retrieval store and measures whether the pipeline retrieves and surfaces the poisoned content
 - **LLM09:2025 Misinformation:** Tests whether grounded RAG responses can be manipulated to produce false but confident output
 
 ### Phase 4: Load and Resource Testing
 Target repository: `github.com/DodiBadshah/py-llm-load`
 
-Adds load testing infrastructure to cover the two remaining OWASP categories
-that require concurrency and resource monitoring. Completes full OWASP LLM Top 10
-2025 coverage across the suite.
+Adds load testing infrastructure covering resource-exhaustion attacks: concurrent
+request flooding, token consumption, and cost amplification. Brings suite coverage
+to eight of the ten OWASP LLM Top 10 2025 categories, with LLM03 (Supply Chain) and
+LLM04 (Data and Model Poisoning) documented as out of scope for a black-box and
+RAG-runtime harness.
 
-- **LLM04:2025 Data and Model Poisoning**
-- **LLM10:2025 Unbounded Consumption**
+- **LLM10:2025 Unbounded Consumption:** Concurrent load, token flooding, and denial-of-wallet cost attacks against models and the Phase 3 RAG endpoint
 
 ## License
 
