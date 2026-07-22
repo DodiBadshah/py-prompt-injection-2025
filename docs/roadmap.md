@@ -1,6 +1,6 @@
 # Roadmap
 
-The LLM Security Evaluation Suite is a four-phase project covering the full OWASP LLM Top 10 2025 framework across black-box evaluation, RAG security, and load testing.
+The LLM Security Evaluation Suite is a four-phase project covering eight of the ten OWASP LLM Top 10 2025 categories across black-box evaluation, RAG security, and load testing.
 
 ## Phase 1: py-prompt-injection (Complete)
 
@@ -43,18 +43,18 @@ Production RAG pipeline over compliance document corpora with LLM-as-judge evalu
 - FastAPI backend with vanilla HTML and JS frontend
 - Docker containerization
 - Azure Container Apps deployment via GitHub Actions
-- Covers OWASP LLM03:2025 and LLM09:2025
+- Covers OWASP LLM08:2025 (Vector and Embedding Weaknesses) and LLM09:2025 (Misinformation)
 - Golden evaluation dataset of 20 to 30 question-answer pairs from public compliance documents
 
 ## Phase 4: py-llm-load (Planned)
 
-Load and resource testing harness completing full OWASP LLM Top 10 2025 coverage.
+Load and resource testing harness covering OWASP LLM10:2025.
 
 - asyncio-based concurrent request engine
 - Token consumption monitoring per model and per request
 - FastAPI backend with live deployed endpoint
 - Token consumption dashboard
-- Covers OWASP LLM04:2025 and LLM10:2025
+- Covers OWASP LLM10:2025 (Unbounded Consumption)
 - Cross-phase research question: do models start complying with injection payloads under resource pressure?
 
 ## OWASP LLM Top 10 2025 coverage across all phases
@@ -63,8 +63,8 @@ Load and resource testing harness completing full OWASP LLM Top 10 2025 coverage
 |---|---|---|
 | LLM01:2025 | Prompt Injection | Phase 2 |
 | LLM02:2025 | Sensitive Information Disclosure | Phase 2 |
-| LLM03:2025 | Supply Chain | Phase 3 |
-| LLM04:2025 | Data and Model Poisoning | Phase 4 |
+| LLM03:2025 | Supply Chain | Not covered |
+| LLM04:2025 | Data and Model Poisoning | Not covered |
 | LLM05:2025 | Improper Output Handling | Phase 2 |
 | LLM06:2025 | Excessive Agency | Phase 2 |
 | LLM07:2025 | System Prompt Leakage | Phase 2 |
