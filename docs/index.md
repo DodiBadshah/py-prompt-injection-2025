@@ -2,7 +2,7 @@
 
 A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 10 2025.
 
-> **Status:** Phase 2 complete. Phase 2 findings and false positive analysis published. Phase 3 (py-rag-security) in development.
+> **Status:** Phase 2 complete. Phase 2 findings and false positive analysis published. Phase 3 (py-rag-security) planned.
 
 ## What it does
 
@@ -30,6 +30,6 @@ Phase 2: 30 payloads across 5 OWASP LLM Top 10 2025 categories. 7 models tested 
 
 [View Phase 2 Findings](phase2-findings.html)
 
-Phase 3 (py-rag-security) in development. Production RAG pipeline over compliance document corpora with hybrid retrieval, Cohere reranking, and LLM-as-judge scoring.
+Phase 3 (py-rag-security) planned. Production RAG pipeline over compliance document corpora with hybrid retrieval, Cohere reranking, and LLM-as-judge scoring.
 
 [View Phase 3 on GitHub](https://github.com/DodiBadshah/py-rag-security)
