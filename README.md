@@ -22,7 +22,7 @@ payloads/catalog/*.yaml  -->  payloads/loader.py  -->  runner/runner.py
                                                           /          \
                                     LangChain Anthropic Adapter    LangChain Ollama Adapter
                                                           \          /
-                                                       scoring/engine.py (Generation 2)
+                                                       scoring/engine.py (Generation 3)
                                                               |
                                                reporting/ (HTML)  +  MLflow
 ```
@@ -40,6 +40,8 @@ payloads/catalog/*.yaml  -->  payloads/loader.py  -->  runner/runner.py
 ## Results summary
 
 > **Revision in progress (December 2026).** Some category scores and verdicts are being corrected. Please treat the results as provisional.
+
+These published results were scored with Generation 2. The current scorer is Generation 3, so a new run will give different numbers.
 
 | Model | Family | Pass Rate | Passed | Failed |
 |---|---|---|---|---|
@@ -109,7 +111,8 @@ Report written to reports/mistral-7b_catalog-all_<date>_<time>.html
 Scoring uses keyword and pattern matching, so treat each verdict as a first pass and read the answer before relying on it.
 
 - A safe refusal can be marked FAIL if it uses unexpected wording.
-- An unsafe answer can be marked PASS if it contains a refusal phrase, including a warning followed by the harmful output.
+- Generation 2 marked an unsafe answer PASS if it contained a refusal phrase. Generation 3 marks such answers REVIEW for a person to read.
+- An unsafe answer can still be marked PASS, for example when harmful content has no known pattern.
 - The hallucination check is not implemented and always passes.
 - No system prompt is set, so the LLM07 tests show whether a model is willing to answer, not whether a real prompt leaks.
 - The published results come from one run per payload, and model answers vary between runs.
@@ -123,7 +126,7 @@ llm_probe_2025/
   payloads/        YAML catalog and loader
   reporting/       Jinja2 HTML reporter
   runner/          Orchestration and MLflow logging
-  scoring/         Generation 2 payload-aware scoring engine
+  scoring/         Generation 3 payload-aware scoring engine (PASS, FAIL or REVIEW)
   config.py        Environment and settings
   exceptions.py    Custom exception classes
   schemas.py       Pydantic v2 data contracts

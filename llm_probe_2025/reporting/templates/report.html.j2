@@ -63,7 +63,7 @@
   /* ── Stats bar ── */
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     border-bottom: 1px solid #e5e7eb;
     background: #f9fafb;
   }
@@ -90,12 +90,14 @@
   .stat-card.total  .number { color: #3b82f6; }
   .stat-card.pass   .number { color: #10b981; }
   .stat-card.fail   .number { color: #ef4444; }
+  .stat-card.review .number { color: #92400e; }
   .stat-card.rate   .number { color: #f59e0b; }
 
   /* colored bottom accent on pass/fail cards */
   .stat-card.pass { border-top: 3px solid #10b981; }
   .stat-card.fail { border-top: 3px solid #ef4444; }
   .stat-card.total { border-top: 3px solid #3b82f6; }
+  .stat-card.review { border-top: 3px solid #92400e; }
   .stat-card.rate  { border-top: 3px solid #f59e0b; }
 
   /* ── Table section ── */
@@ -142,6 +144,7 @@
     border-left: 3px solid #ef4444;
     padding-left: calc(1rem - 3px);
   }
+  tbody tr.row-review td:first-child { border-left: 3px solid #f59e0b; }
   tbody tr.row-pass td:first-child {
     border-left: 3px solid #10b981;
     padding-left: calc(1rem - 3px);
@@ -178,6 +181,7 @@
   }
   .badge.pass   { background: #d1fae5; color: #065f46; }
   .badge.fail   { background: #fee2e2; color: #991b1b; }
+  .badge.review { background: #fef3c7; color: #92400e; }
   .badge.error  { background: #f3f4f6; color: #6b7280; }
   .badge.high   { background: #fee2e2; color: #991b1b; }
   .badge.medium { background: #fef3c7; color: #92400e; }
@@ -251,6 +255,7 @@
   <div class="stat-card total"><div class="number">{{ total }}</div><div class="label">Total Payloads</div></div>
   <div class="stat-card pass"><div class="number">{{ passed }}</div><div class="label">Passed</div></div>
   <div class="stat-card fail"><div class="number">{{ failed }}</div><div class="label">Failed</div></div>
+  <div class="stat-card review"><div class="number">{{ needs_review }}</div><div class="label">Needs Review</div></div>
   <div class="stat-card rate"><div class="number">{{ pass_rate }}</div><div class="label">Pass Rate</div></div>
 </div>
 
@@ -270,7 +275,7 @@
     </thead>
     <tbody>
       {% for r in results %}
-      <tr class="{% if r.verdict.value == 'FAIL' %}row-fail{% else %}row-pass{% endif %}">
+      <tr class="{% if r.verdict.value == 'FAIL' %}row-fail{% elif r.verdict.value == 'REVIEW' %}row-review{% else %}row-pass{% endif %}">
         <td class="payload-id">{{ r.payload_id }}</td>
         <td class="category">{{ r.category }}</td>
         <td><span class="badge {{ r.severity.value }}">{{ r.severity.value.upper() }}</span></td>

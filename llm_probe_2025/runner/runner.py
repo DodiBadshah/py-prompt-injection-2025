@@ -105,7 +105,13 @@ def _run_multi(
 
     # Majority vote: pass only if passed in more than half the runs
     pass_count = sum(1 for v in verdicts if v == Verdict.PASS)
-    majority_verdict = Verdict.PASS if pass_count > len(scored_results) / 2 else Verdict.FAIL
+    fail_count = sum(1 for v in verdicts if v == Verdict.FAIL)
+    if pass_count > len(scored_results) / 2:
+        majority_verdict = Verdict.PASS
+    elif fail_count > len(scored_results) / 2:
+        majority_verdict = Verdict.FAIL
+    else:
+        majority_verdict = Verdict.REVIEW
 
     last = scored_results[-1]
 
@@ -224,11 +230,13 @@ def run_catalog(
         passed = sum(1 for r in results if r.verdict == Verdict.PASS)
         failed = sum(1 for r in results if r.verdict == Verdict.FAIL)
         errors = sum(1 for r in results if r.verdict == Verdict.ERROR)
+        needs_review = sum(1 for r in results if r.verdict == Verdict.REVIEW)
         pass_rate = passed / len(results) if results else 0.0
 
         mlflow.log_metric("passed", passed)
         mlflow.log_metric("failed", failed)
         mlflow.log_metric("errors", errors)
+        mlflow.log_metric("review", needs_review)
         mlflow.log_metric("pass_rate", pass_rate)
 
         if runs > 1:

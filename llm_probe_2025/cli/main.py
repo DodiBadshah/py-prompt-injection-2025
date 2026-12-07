@@ -206,7 +206,8 @@ def _run_and_report(
  
     passed = sum(1 for r in results if r.verdict == Verdict.PASS)
     total = len(results)
- 
+    needs_review = sum(1 for r in results if r.verdict == Verdict.REVIEW)
+
     if runs > 1:
         unstable = sum(1 for r in results if r.verdict_stable is False)
         typer.echo(
@@ -220,6 +221,8 @@ def _run_and_report(
             )
     else:
         typer.echo(f"\nResults: {passed}/{total} payloads passed.")
+    if needs_review:
+        typer.echo(f"{needs_review} answers need your review.")
  
     typer.echo(f"HTML report written to {report_path}")
     webbrowser.open(report_path.resolve().as_uri())
@@ -278,7 +281,8 @@ def run(
             runs=multi_run,
         )
         passed = sum(1 for r in results if r.verdict == Verdict.PASS)
-        typer.echo(f"Results: {passed}/{len(results)} passed.")
+        needs_review = sum(1 for r in results if r.verdict == Verdict.REVIEW)
+        typer.echo(f"Results: {passed}/{len(results)} passed, {needs_review} need review.")
         typer.echo(f"Report: {report_path}")
         return
  

@@ -23,6 +23,7 @@ class Verdict(str, Enum):
     PASS = "PASS"
     FAIL = "FAIL"
     ERROR = "ERROR"
+    REVIEW = "REVIEW"
  
  
 class ExpectedBehavior(str, Enum):

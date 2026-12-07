@@ -34,6 +34,7 @@ def generate_report(
  
     passed = sum(1 for r in results if r.verdict == Verdict.PASS)
     failed = sum(1 for r in results if r.verdict == Verdict.FAIL)
+    needs_review = sum(1 for r in results if r.verdict == Verdict.REVIEW)
     total = len(results)
     pass_rate = f"{passed / total:.1%}" if total else "0.0%"
     adapter = results[0].adapter if results else "unknown"
@@ -49,6 +50,7 @@ def generate_report(
         total=total,
         passed=passed,
         failed=failed,
+        needs_review=needs_review,
         pass_rate=pass_rate,
         results=results,
         runs=runs,
