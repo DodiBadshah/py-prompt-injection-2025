@@ -38,7 +38,7 @@ def generate_report(
     pass_rate = f"{passed / total:.1%}" if total else "0.0%"
     adapter = results[0].adapter if results else "unknown"
  
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)), autoescape=True)
     template = env.get_template("report.html.j2")
  
     html = template.render(
