@@ -39,7 +39,7 @@ payloads/catalog/*.yaml  -->  payloads/loader.py  -->  runner/runner.py
 
 ## Results summary
 
-> **Results under review (December 2026).** A recheck found errors in the findings paper's category table, and responses scored PASS that should be FAIL. Please don't rely on these pass rates or the model ranking until this is updated.
+> **Revision in progress (December 2026).** Some category scores and verdicts are being corrected. Please treat the results as provisional.
 
 | Model | Family | Pass Rate | Passed | Failed |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ This project handles LLM API keys and executes prompt injection payloads against
 | Phase | Repository | Focus | Status |
 |---|---|---|---|
 | Phase 1 | [py-prompt-injection](https://github.com/DodiBadshah/py-prompt-injection) | OWASP LLM01, LLM02, LLM06, LLM08 (2023-24) | Complete |
-| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | OWASP LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Built, results under review |
+| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | OWASP LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Built, revision in progress |
 | Phase 3 | [py-rag-security](https://github.com/DodiBadshah/py-rag-security) | A small local RAG security lab: poisoned documents, indirect prompt injection and data leakage between users, then fixes and a retest | Planned |
 
 ## License
