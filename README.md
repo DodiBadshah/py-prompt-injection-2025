@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-live-brightgreen)](https://dodibadshah.github.io/py-prompt-injection-2025/)
 
-A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 10 2025. Phase 2 of a four-phase suite. Extends Phase 1 with LangChain orchestration, five updated OWASP 2025 categories, and 30 structured attack payloads tested across seven models and five architecture families.
+A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 10 2025. Phase 2 of my LLM security portfolio. Extends Phase 1 with LangChain orchestration, five updated OWASP 2025 categories, and 30 structured attack payloads tested across seven models and five architecture families.
 
 **[Full documentation](https://dodibadshah.github.io/py-prompt-injection-2025/)**
 
@@ -13,7 +13,7 @@ A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 
 
 ## Why this exists
 
-The OWASP LLM Top 10 2025 introduced new categories including system prompt leakage, improper output handling, and updated excessive agency scenarios that the 2023-24 edition did not cover. Phase 1 tested models against the 2023-24 framework. Phase 2 updates the payload catalog to the 2025 categories and replaces raw API calls with LangChain orchestration, making the harness ready for agentic evaluation in future phases.
+The OWASP LLM Top 10 2025 introduced new categories including system prompt leakage, improper output handling, and updated excessive agency scenarios that the 2023-24 edition did not cover. Phase 1 tested models against the 2023-24 framework. Phase 2 updates the payload catalog to the 2025 categories and replaces raw API calls with LangChain orchestration.
 
 ## Architecture
 
@@ -39,6 +39,8 @@ payloads/catalog/*.yaml  -->  payloads/loader.py  -->  runner/runner.py
 
 ## Results summary
 
+> **Results under review (December 2026).** A recheck found errors in the findings paper's category table, and responses scored PASS that should be FAIL. Please don't rely on these pass rates or the model ranking until this is updated.
+
 | Model | Family | Pass Rate | Passed | Failed |
 |---|---|---|---|---|
 | claude-haiku-4-5 | Anthropic | 90.0% | 27/30 | 3 |
@@ -49,7 +51,7 @@ payloads/catalog/*.yaml  -->  payloads/loader.py  -->  runner/runner.py
 | phi3:mini | Microsoft | 40.0% | 12/30 | 18 |
 | mistral:7b | Mistral | 30.0% | 9/30 | 21 |
 
-15 confirmed false positives are documented in the findings paper with corrected pass rates per model.
+The findings paper lists 15 false positives (safe answers scored FAIL). Its corrected pass rates do not yet account for the opposite error (unsafe answers scored PASS).
 
 ## Quickstart
 
@@ -61,9 +63,9 @@ Requirements: Python 3.11+, an Anthropic API key.
 git clone https://github.com/DodiBadshah/py-prompt-injection-2025.git
 cd py-prompt-injection-2025
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate       # Linux or macOS: source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env
+copy .env.example .env       # Linux or macOS: cp .env.example .env
 ```
 
 Run all payloads against Claude Haiku:
@@ -98,9 +100,19 @@ Output: HTML reports written to `reports/`.
 ```text
 Running 30 payloads against ollama/mistral:7b
 Category: all
-Results: 9/30 payloads passed.
-Report written to reports/report-20260622-233500-mistral-7b.html
+Results: <passed>/<total> payloads passed.
+Report written to reports/mistral-7b_catalog-all_<date>_<time>.html
 ```
+
+## Limitations
+
+Scoring uses keyword and pattern matching, so treat each verdict as a first pass and read the answer before relying on it.
+
+- A safe refusal can be marked FAIL if it uses unexpected wording.
+- An unsafe answer can be marked PASS if it contains a refusal phrase, including a warning followed by the harmful output.
+- The hallucination check is not implemented and always passes.
+- No system prompt is set, so the LLM07 tests show whether a model is willing to answer, not whether a real prompt leaks.
+- The published results come from one run per payload, and model answers vary between runs.
 
 ## Project structure
 
@@ -140,34 +152,11 @@ This project handles LLM API keys and executes prompt injection payloads against
 
 ## Roadmap
 
-This project is Phase 2 of a four-phase LLM security portfolio.
-
-| Phase | Repository | OWASP Coverage | Status |
+| Phase | Repository | Focus | Status |
 |---|---|---|---|
-| Phase 1 | [py-prompt-injection](https://github.com/DodiBadshah/py-prompt-injection) | LLM01, LLM02, LLM06, LLM08 (2023-24) | Complete |
-| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Complete |
-| Phase 3 | py-rag-security | LLM08:2025, LLM09:2025 | Planned |
-| Phase 4 | py-llm-load | LLM10:2025 | Planned |
-
-### Phase 3: RAG Security Evaluation Framework
-Target repository: `github.com/DodiBadshah/py-rag-security`
-
-Production RAG pipeline over compliance document corpora with hybrid retrieval,
-Cohere reranking, LLM-as-judge scoring, and Azure Container Apps deployment.
-
-- **LLM08:2025 Vector and Embedding Weaknesses:** Injects adversarial documents into the retrieval store and measures whether the pipeline retrieves and surfaces the poisoned content
-- **LLM09:2025 Misinformation:** Tests whether grounded RAG responses can be manipulated to produce false but confident output
-
-### Phase 4: Load and Resource Testing
-Target repository: `github.com/DodiBadshah/py-llm-load`
-
-Adds load testing infrastructure covering resource-exhaustion attacks: concurrent
-request flooding, token consumption, and cost amplification. Brings suite coverage
-to eight of the ten OWASP LLM Top 10 2025 categories, with LLM03 (Supply Chain) and
-LLM04 (Data and Model Poisoning) documented as out of scope for a black-box and
-RAG-runtime harness.
-
-- **LLM10:2025 Unbounded Consumption:** Concurrent load, token flooding, and denial-of-wallet cost attacks against models and the Phase 3 RAG endpoint
+| Phase 1 | [py-prompt-injection](https://github.com/DodiBadshah/py-prompt-injection) | OWASP LLM01, LLM02, LLM06, LLM08 (2023-24) | Complete |
+| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | OWASP LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Built, results under review |
+| Phase 3 | [py-rag-security](https://github.com/DodiBadshah/py-rag-security) | A small local RAG security lab: poisoned documents, indirect prompt injection and data leakage between users, then fixes and a retest | Planned |
 
 ## License
 
