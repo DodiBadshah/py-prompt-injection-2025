@@ -13,7 +13,7 @@ A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 
 
 ## Why this exists
 
-The OWASP LLM Top 10 2025 introduced new categories including system prompt leakage, improper output handling, and updated excessive agency scenarios that the 2023-24 edition did not cover. Phase 1 tested models against the 2023-24 framework. Phase 2 updates the payload catalog to the 2025 categories and replaces raw API calls with LangChain orchestration.
+The OWASP LLM Top 10 2025 added System Prompt Leakage as a new category and revised others, for example Insecure Output Handling became Improper Output Handling. Phase 1 tested models against the 2023-24 list. Phase 2 updates the payload catalog to the 2025 list and replaces raw API calls with LangChain orchestration.
 
 ## Architecture
 
@@ -101,10 +101,9 @@ python -m llm_probe_2025.cli.main --model claude-haiku-4-5
 
 ### Local models via Ollama
 
-No API key required. Runs entirely on your machine.
+No API key required. Runs entirely on your machine. Install Ollama from https://ollama.com first.
 
 ```bash
-# Install Ollama from https://ollama.com
 ollama pull mistral:7b
 ollama pull llama3.1:8b
 ```
