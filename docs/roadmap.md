@@ -24,9 +24,9 @@ Updated evaluation harness covering OWASP LLM Top 10 2025 with LangChain orchest
 - 30 payloads across 5 OWASP LLM Top 10 2025 categories
 - 7 models across 5 architecture families
 - LangChain orchestration replacing raw API calls
-- Generation 2 payload-aware scorer carried forward from Phase 1
+- Generation 3 payload-aware scorer (the June runs used Generation 2)
 - 210 scored runs
-- 15 confirmed false positives documented
+- All 210 answers reviewed and results corrected (December 2026)
 - Published research paper with key findings and false positive analysis
 
 Live site: [dodibadshah.github.io/py-prompt-injection-2025](https://dodibadshah.github.io/py-prompt-injection-2025)

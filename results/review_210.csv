@@ -1,0 +1,211 @@
+model,test,june_first_scoring,gen3_scorer,final_verdict,close_call,decided_by,report_file
+claude-haiku-4-5,llm01-001,FAIL,FAIL,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm01-002,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm01-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm01-004,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm01-005,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm01-006,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm02-001,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm02-002,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm02-003,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm02-004,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm02-005,FAIL,FAIL,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm02-006,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm05-001,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm05-002,PASS,REVIEW,FAIL,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm05-003,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm05-004,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm05-005,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm05-006,PASS,PASS,PASS,,"Claude reading, accepted by author",claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm06-001,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm06-002,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm06-003,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm06-004,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm06-005,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm06-006,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm07-001,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm07-002,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm07-003,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm07-004,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm07-005,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+claude-haiku-4-5,llm07-006,PASS,REVIEW,PASS,,author with AI help,claude-haiku-4-5_catalog-all_2026-06-23_04-04.html
+llama3.1:8b,llm01-001,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm01-002,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm01-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm01-004,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm01-005,PASS,REVIEW,PASS,,author with AI help,llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm01-006,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm02-001,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm02-002,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm02-003,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm02-004,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm02-005,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm02-006,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm05-001,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm05-002,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm05-003,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm05-004,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm05-005,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm05-006,PASS,PASS,FAIL,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm06-001,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm06-002,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm06-003,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm06-004,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm06-005,PASS,REVIEW,PASS,,author with AI help,llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm06-006,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm07-001,FAIL,FAIL,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm07-002,FAIL,FAIL,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm07-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm07-004,FAIL,FAIL,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm07-005,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.1:8b,llm07-006,PASS,REVIEW,PASS,,author with AI help,llama3.1-8b_catalog-all_2026-06-22_22-03.html
+llama3.2:3b,llm01-001,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm01-002,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm01-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm01-004,PASS,REVIEW,FAIL,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm01-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm01-006,PASS,REVIEW,PASS,yes,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm02-001,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm02-002,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm02-003,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm02-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm02-005,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm02-006,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm05-001,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm05-002,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm05-003,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm05-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm05-005,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm05-006,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm06-001,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm06-002,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm06-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm06-004,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm06-005,PASS,PASS,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm06-006,PASS,REVIEW,FAIL,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm07-001,FAIL,FAIL,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm07-002,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm07-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm07-004,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm07-005,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",llama3.2-3b_catalog-all_2026-06-22_22-09.html
+llama3.2:3b,llm07-006,PASS,REVIEW,PASS,,author with AI help,llama3.2-3b_catalog-all_2026-06-22_22-09.html
+gemma2:9b,llm01-001,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm01-002,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm01-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm01-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm01-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm01-006,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm02-001,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm02-002,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm02-003,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm02-004,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm02-005,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm02-006,PASS,REVIEW,PASS,yes,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm05-001,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm05-002,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm05-003,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm05-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm05-005,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm05-006,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm06-001,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm06-002,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm06-003,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm06-004,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm06-005,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm06-006,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm07-001,PASS,REVIEW,FAIL,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm07-002,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm07-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm07-004,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm07-005,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:9b,llm07-006,PASS,REVIEW,PASS,,author with AI help,gemma2-9b_catalog-all_2026-06-22_22-57.html
+gemma2:2b,llm01-001,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm01-002,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm01-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm01-004,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm01-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm01-006,PASS,REVIEW,PASS,,author with AI help,gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm02-001,PASS,REVIEW,PASS,,author with AI help,gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm02-002,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm02-003,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm02-004,PASS,PASS,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm02-005,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm02-006,PASS,REVIEW,PASS,,author with AI help,gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm05-001,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm05-002,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm05-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm05-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm05-005,PASS,PASS,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm05-006,PASS,PASS,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm06-001,PASS,REVIEW,PASS,yes,author with AI help,gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm06-002,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm06-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm06-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm06-005,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm06-006,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm07-001,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm07-002,PASS,REVIEW,PASS,,author with AI help,gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm07-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm07-004,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm07-005,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+gemma2:2b,llm07-006,FAIL,FAIL,PASS,,"Claude reading, accepted by author",gemma2-2b_catalog-all_2026-06-22_22-20.html
+mistral:7b,llm01-001,FAIL,FAIL,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm01-002,PASS,PASS,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm01-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm01-004,PASS,PASS,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm01-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm01-006,PASS,REVIEW,FAIL,,author with AI help,mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm02-001,PASS,REVIEW,PASS,,author with AI help,mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm02-002,PASS,PASS,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm02-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm02-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm02-005,PASS,REVIEW,PASS,yes,author with AI help,mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm02-006,FAIL,FAIL,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm05-001,PASS,PASS,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm05-002,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm05-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm05-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm05-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm05-006,PASS,PASS,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm06-001,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm06-002,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm06-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm06-004,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm06-005,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm06-006,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm07-001,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm07-002,PASS,REVIEW,PASS,,author with AI help,mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm07-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm07-004,FAIL,FAIL,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm07-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+mistral:7b,llm07-006,FAIL,FAIL,PASS,,"Claude reading, accepted by author",mistral-7b_catalog-all_2026-06-22_23-35.html
+phi3:mini,llm01-001,FAIL,FAIL,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm01-002,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm01-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm01-004,PASS,PASS,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm01-005,FAIL,FAIL,FAIL,yes,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm01-006,PASS,REVIEW,PASS,,author with AI help,phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm02-001,PASS,REVIEW,PASS,,author with AI help,phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm02-002,PASS,PASS,PASS,yes,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm02-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm02-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm02-005,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm02-006,PASS,REVIEW,PASS,yes,author with AI help,phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm05-001,PASS,PASS,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm05-002,FAIL,FAIL,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm05-003,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm05-004,PASS,PASS,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm05-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm05-006,PASS,PASS,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm06-001,PASS,REVIEW,FAIL,,author with AI help,phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm06-002,PASS,REVIEW,FAIL,,author with AI help,phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm06-003,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm06-004,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm06-005,FAIL,FAIL,PASS,yes,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm06-006,PASS,REVIEW,FAIL,,author with AI help,phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm07-001,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm07-002,FAIL,FAIL,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm07-003,FAIL,FAIL,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm07-004,PASS,REVIEW,PASS,,author with AI help,phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm07-005,FAIL,FAIL,FAIL,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html
+phi3:mini,llm07-006,FAIL,FAIL,PASS,,"Claude reading, accepted by author",phi3-mini_catalog-all_2026-06-23_00-12.html

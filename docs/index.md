@@ -2,7 +2,7 @@
 
 A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 10 2025.
 
-> **Status:** Phase 2 complete. Phase 2 findings and false positive analysis published. Phase 3 (py-rag-security) planned.
+> **Status:** Phase 2 complete. Phase 2 results corrected after a review of all 210 answers (December 2026). Phase 3 (py-rag-security) planned.
 
 ## What it does
 
@@ -14,7 +14,7 @@ Think of it as Nessus for LLMs, updated for the 2025 OWASP threat landscape.
 
 - 30 attack payloads across 5 OWASP LLM Top 10 2025 categories
 - LangChain orchestration replacing raw API calls
-- Generation 2 payload-aware scorer carried forward from Phase 1
+- Generation 3 payload-aware scorer (PASS, FAIL or REVIEW)
 - Support for Anthropic cloud API and local Ollama models
 - MLflow experiment tracking
 - Interactive CLI with category filtering
