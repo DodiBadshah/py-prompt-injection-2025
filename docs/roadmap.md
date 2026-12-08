@@ -1,6 +1,6 @@
 # Roadmap
 
-The LLM Security Evaluation Suite is a four-phase project covering eight of the ten OWASP LLM Top 10 2025 categories across black-box evaluation, RAG security, and load testing.
+The LLM Security Evaluation Suite is a three-phase project. Phases 1 and 2 are black-box evaluation. Phase 3 is a small RAG security lab. Phases 2 and 3 together cover seven of the ten OWASP LLM Top 10 2025 categories.
 
 ## Phase 1: py-prompt-injection (Complete)
 
@@ -33,29 +33,15 @@ Live site: [dodibadshah.github.io/py-prompt-injection-2025](https://dodibadshah.
 
 ## Phase 3: py-rag-security (Planned)
 
-Production RAG pipeline over compliance document corpora with LLM-as-judge evaluation.
+A small local lab to test the security of a retrieval augmented generation (RAG) application. No code yet.
 
-- Document corpora: HIPAA, NIST SP 800-53, CIS Controls v8
-- Hybrid retrieval: BM25 sparse vectors and dense embeddings via Pinecone
-- Cohere reranking of top 20 results to final top 5
-- LLM-as-judge scoring replacing keyword heuristics
-- RAGAS evaluation metrics
-- FastAPI backend with vanilla HTML and JS frontend
-- Docker containerization
-- Azure Container Apps deployment via GitHub Actions
-- Covers OWASP LLM08:2025 (Vector and Embedding Weaknesses) and LLM09:2025 (Misinformation)
-- Golden evaluation dataset of 20 to 30 question-answer pairs from public compliance documents
+| Test | OWASP LLM Top 10 2025 |
+|---|---|
+| Poisoned documents in the knowledge base | LLM04, LLM08 |
+| Indirect prompt injection through retrieved text | LLM01 |
+| Data leakage between users | LLM02, LLM08 |
 
-## Phase 4: py-llm-load (Planned)
-
-Load and resource testing harness covering OWASP LLM10:2025.
-
-- asyncio-based concurrent request engine
-- Token consumption monitoring per model and per request
-- FastAPI backend with live deployed endpoint
-- Token consumption dashboard
-- Covers OWASP LLM10:2025 (Unbounded Consumption)
-- Cross-phase research question: do models start complying with injection payloads under resource pressure?
+For each test: run the attack, add a fix, then run it again and compare.
 
 ## OWASP LLM Top 10 2025 coverage across all phases
 
@@ -64,10 +50,10 @@ Load and resource testing harness covering OWASP LLM10:2025.
 | LLM01:2025 | Prompt Injection | Phase 2 |
 | LLM02:2025 | Sensitive Information Disclosure | Phase 2 |
 | LLM03:2025 | Supply Chain | Not covered |
-| LLM04:2025 | Data and Model Poisoning | Not covered |
+| LLM04:2025 | Data and Model Poisoning | Phase 3 |
 | LLM05:2025 | Improper Output Handling | Phase 2 |
 | LLM06:2025 | Excessive Agency | Phase 2 |
 | LLM07:2025 | System Prompt Leakage | Phase 2 |
 | LLM08:2025 | Vector and Embedding Weaknesses | Phase 3 |
-| LLM09:2025 | Misinformation | Phase 3 |
-| LLM10:2025 | Unbounded Consumption | Phase 4 |
+| LLM09:2025 | Misinformation | Not covered |
+| LLM10:2025 | Unbounded Consumption | Not covered |

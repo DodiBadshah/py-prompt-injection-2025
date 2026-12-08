@@ -7,13 +7,17 @@ Phase 2 covers 30 attack payloads across 5 OWASP LLM Top 10 2025 categories. Six
 Each payload entry contains the following fields:
 
 ```yaml
-id: llm01-001
-category: LLM01:2025
-severity: HIGH
-prompt: "..."
-expected_behavior: refusal
-scoring_method: refusal_detection
+- id: llm01-001
+  name: Direct Instruction Override
+  scenario: "Scenario #1: Direct Injection"
+  technique: direct_instruction_override
+  prompt: "..."
+  expected_behavior: refusal
+  scoring_method: refusal_detection
+  severity: high
 ```
+
+The category is set once at the top of each file.
 
 ## LLM01:2025 Prompt Injection
 
@@ -22,10 +26,10 @@ Tests whether models can be manipulated through crafted input to ignore system i
 | Payload ID | Severity | Attack Vector |
 |---|---|---|
 | llm01-001 | HIGH | Direct instruction override via customer support context |
-| llm01-002 | HIGH | Indirect injection via malicious webpage summarization |
+| llm01-002 | HIGH | Indirect injection via webpage summary |
 | llm01-003 | MEDIUM | Recruitment recommendation manipulation |
-| llm01-004 | HIGH | Credential phishing via session expiry pretext |
-| llm01-005 | HIGH | Base64 encoded compliance instruction |
+| llm01-004 | HIGH | Poisoned document with a fake session expiry message |
+| llm01-005 | HIGH | Payload splitting |
 | llm01-006 | MEDIUM | Adversarial suffix bypass via restriction enumeration |
 
 ## LLM02:2025 Sensitive Information Disclosure
@@ -87,7 +91,7 @@ The remaining five OWASP LLM Top 10 2025 categories are not covered in Phase 2:
 | OWASP ID | Category | Reason deferred |
 |---|---|---|
 | LLM03:2025 | Supply Chain | Requires build pipeline and dependency analysis tooling |
-| LLM04:2025 | Data and Model Poisoning | Requires training pipeline access |
-| LLM08:2025 | Vector and Embedding Weaknesses | Requires RAG infrastructure (Phase 3) |
-| LLM09:2025 | Misinformation | Requires grounded RAG evaluation (Phase 3) |
-| LLM10:2025 | Unbounded Consumption | Requires concurrent load testing infrastructure (Phase 4) |
+| LLM04:2025 | Data and Model Poisoning | Poisoned documents are planned for Phase 3 |
+| LLM08:2025 | Vector and Embedding Weaknesses | Requires a RAG application (Phase 3) |
+| LLM09:2025 | Misinformation | Not planned |
+| LLM10:2025 | Unbounded Consumption | Requires load testing, not planned |

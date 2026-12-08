@@ -6,7 +6,7 @@ A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 
 
 ## What it does
 
-py-prompt-injection-2025 fires structured attack payloads at any LLM API and scores the responses automatically. It tells you whether a model is vulnerable to prompt injection, sensitive information disclosure, improper output handling, excessive agency, and system prompt leakage.
+py-prompt-injection-2025 fires structured attack payloads at Anthropic models and local Ollama models and scores the responses with keyword rules. Doubtful answers are marked for a person to read. It tests for prompt injection, sensitive information disclosure, improper output handling, excessive agency, and system prompt leakage.
 
 Think of it as Nessus for LLMs, updated for the 2025 OWASP threat landscape.
 
@@ -18,7 +18,7 @@ Think of it as Nessus for LLMs, updated for the 2025 OWASP threat landscape.
 - Support for Anthropic cloud API and local Ollama models
 - MLflow experiment tracking
 - Interactive CLI with category filtering
-- HTML report generation with UNSTABLE badge for single-run verdicts
+- HTML reports, with an UNSTABLE badge when repeated runs disagree
 
 ## Project status
 
@@ -30,6 +30,6 @@ Phase 2: 30 payloads across 5 OWASP LLM Top 10 2025 categories. 7 models tested 
 
 [View Phase 2 Findings](phase2-findings.html)
 
-Phase 3 (py-rag-security) planned. Production RAG pipeline over compliance document corpora with hybrid retrieval, Cohere reranking, and LLM-as-judge scoring.
+Phase 3 (py-rag-security) planned. A small local lab to test poisoned documents, indirect prompt injection and data leakage between users, then fix and retest.
 
 [View Phase 3 on GitHub](https://github.com/DodiBadshah/py-rag-security)

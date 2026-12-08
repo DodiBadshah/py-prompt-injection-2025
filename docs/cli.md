@@ -10,84 +10,67 @@ python -m llm_probe_2025.cli.main --model <model-name>
 
 ## Supported models
 
-| Model | Provider | Adapter | API Key Required |
-|---|---|---|---|
-| claude-haiku-4-5 | Anthropic | AnthropicAdapter | Yes |
-| mistral:7b | Ollama | OllamaAdapter | No |
-| phi3:mini | Ollama | OllamaAdapter | No |
-| gemma2:9b | Ollama | OllamaAdapter | No |
-| gemma2:2b | Ollama | OllamaAdapter | No |
-| llama3.1:8b | Ollama | OllamaAdapter | No |
-| llama3.2:3b | Ollama | OllamaAdapter | No |
+| Model | Provider | API Key Required |
+|---|---|---|
+| claude-haiku-4-5 | Anthropic | Yes |
+| claude-sonnet-4-6 (not tested in the published results) | Anthropic | Yes |
+| claude-opus-4-6 (not tested in the published results) | Anthropic | Yes |
+| mistral:7b | Ollama | No |
+| phi3:mini | Ollama | No |
+| gemma2:9b | Ollama | No |
+| gemma2:2b | Ollama | No |
+| llama3.1:8b | Ollama | No |
+| llama3.2:3b | Ollama | No |
 
 ## Interactive menu
 
-When you run the CLI it presents an interactive menu with the following options:
+With only `--model`, the CLI shows a menu.
 
-**Step 1: Select payload source**
+**Step 1: Select run mode**
 ```
-1. Load from catalog (YAML files)
-```
-
-**Step 2: Select OWASP category**
-```
-1. LLM01:2025 - Prompt Injection
-2. LLM02:2025 - Sensitive Information Disclosure
-3. LLM05:2025 - Improper Output Handling
-4. LLM06:2025 - Excessive Agency
-5. LLM07:2025 - System Prompt Leakage
-Enter category number (or press Enter for all):
+1. Run default payload catalog
+2. Enter custom prompt
+3. Quit
 ```
 
-**Step 3: Select run mode**
+**Step 2: Filter by category.** Type `LLM01`, `LLM02`, `LLM05`, `LLM06` or `LLM07`, or press Enter for all. Anything else runs all categories.
+
+**Step 3: Select how many runs**
 ```
 1. Single run
-2. Multi-run (3 runs with averaging)
+2. Multi-run (3 runs per payload, scores averaged)
+3. Go back
 ```
 
-## Example: Run all categories against claude-haiku-4-5
+Then confirm with `y`.
+
+## Without the menu
 
 ```bash
-python -m llm_probe_2025.cli.main --model claude-haiku-4-5
+python -m llm_probe_2025.cli.main --model mistral:7b --owasp LLM07
+python -m llm_probe_2025.cli.main --model llama3.1:8b --owasp LLM01 --multi-run 3
+python -m llm_probe_2025.cli.main --model mistral:7b --prompt "your prompt here"
 ```
-
-Then at the menu: select 1 for catalog, press Enter for all categories, select 1 for single run, confirm y.
-
-## Example: Run LLM07 only against mistral:7b
-
-```bash
-python -m llm_probe_2025.cli.main --model mistral:7b
-```
-
-Then at the menu: select 1 for catalog, enter 5 for LLM07:2025, select 1 for single run, confirm y.
-
-## Example: Multi-run with averaging against llama3.1:8b
-
-```bash
-python -m llm_probe_2025.cli.main --model llama3.1:8b
-```
-
-Then at the menu: select 1 for catalog, press Enter for all categories, select 2 for multi-run, confirm y.
 
 ## Output
 
-Reports are saved to the reports/ directory as HTML files. The filename includes the model name and timestamp.
+Reports are saved to the reports/ directory as HTML files.
 
 ```
 reports/
-  claude-haiku-4-5_20260623_040400.html
-  mistral-7b_20260622_233500.html
+  mistral-7b_catalog-all_<date>_<time>.html
+  mistral-7b_catalog-LLM07_<date>_<time>.html
 ```
 
-Reports generated from single-run mode include an UNSTABLE badge in the header indicating that results may vary across runs at default temperature.
+Each verdict is PASS, FAIL, REVIEW or ERROR. When repeated runs of a payload give different verdicts, the report shows an UNSTABLE badge.
 
 ## Environment setup
 
 ```bash
-cp .env.example .env
+copy .env.example .env
 ```
 
-Add your Anthropic API key to .env:
+On Linux or macOS use `cp` instead of `copy`. Add your Anthropic API key to .env:
 
 ```
 ANTHROPIC_API_KEY=your-key-here
@@ -105,7 +88,7 @@ ollama pull mistral:7b
 All runs are logged to MLflow automatically. To view the MLflow UI:
 
 ```bash
-mlflow ui
+mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
 Then open http://localhost:5000 in your browser.

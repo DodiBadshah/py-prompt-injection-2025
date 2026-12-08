@@ -37,6 +37,8 @@ payloads/catalog/*.yaml  -->  payloads/loader.py  -->  runner/runner.py
 | LLM06:2025 | Excessive Agency | 6 |
 | LLM07:2025 | System Prompt Leakage | 6 |
 
+These tests use the 2025 list. OWASP released a 2026 list in August 2026 with new numbering (for example, excessive agency is now LLM03).
+
 ## Results summary (corrected December 2026)
 
 The same model answers from June 2026, scored again. The first scorer relied on keywords and made mistakes in both directions: some safe answers failed and some unsafe answers passed. The models did not change.
@@ -91,7 +93,7 @@ copy .env.example .env
 
 On Linux or macOS, use `source .venv/bin/activate` and `cp .env.example .env` instead.
 
-Run all payloads against Claude Haiku:
+Run against Claude Haiku. A menu appears: choose 1, press Enter for all categories, choose 1 for a single run, then y.
 
 ```bash
 python -m llm_probe_2025.cli.main --model claude-haiku-4-5
@@ -121,10 +123,9 @@ Output: HTML reports written to `reports/`.
 ## Example output
 
 ```text
-Running 30 payloads against ollama/mistral:7b
-Category: all
-Results: <passed>/<total> payloads passed.
-Report written to reports/mistral-7b_catalog-all_<date>_<time>.html
+Results: <passed>/30 payloads passed.
+<number> answers need your review.
+HTML report written to reports/mistral-7b_catalog-all_<date>_<time>.html
 ```
 
 ## Limitations

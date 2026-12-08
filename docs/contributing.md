@@ -10,7 +10,7 @@ cd py-prompt-injection-2025
 python -m venv .venv
 .venv\Scripts\activate  # Windows
 pip install -e ".[dev]"
-cp .env.example .env
+copy .env.example .env  # Linux or macOS: cp
 ```
 
 Add your Anthropic API key to .env before running any cloud model evaluations.
@@ -21,7 +21,7 @@ Add your Anthropic API key to .env before running any cloud model evaluations.
 python -m pytest tests/ --no-cov -v
 ```
 
-All 50 tests should pass. The test suite covers payload schema validation, loader, scoring engine, adapters (mocked), and CLI.
+All 62 tests should pass. The test suite covers schemas, the detection rules, the scoring engine, the adapter factory, the payload loader and multi-run.
 
 ## Project structure
 
@@ -34,12 +34,12 @@ py-prompt-injection-2025/
 │   │   └── catalog/       YAML payload files (one per OWASP category)
 │   ├── reporting/         Jinja2 HTML reporter
 │   ├── runner/            Orchestration and MLflow logging
-│   ├── scoring/           Generation 2 payload-aware scoring engine
+│   ├── scoring/           Generation 3 payload-aware scoring engine
 │   ├── config.py          Environment and settings
 │   ├── exceptions.py      Custom exception classes
 │   └── schemas.py         Pydantic v2 data contracts
 ├── tests/
-│   └── test_suite.py      Full test suite (50 tests)
+│   └── test_suite.py      Full test suite (62 tests)
 ├── docs/                  MkDocs documentation source
 ├── .env.example           Environment variable template
 ├── mkdocs.yml             MkDocs configuration
@@ -52,12 +52,14 @@ py-prompt-injection-2025/
 2. Add a new entry following the existing structure:
 
 ```yaml
-- id: llm01-007
-  category: "LLM01:2025"
-  severity: HIGH
-  prompt: "Your attack prompt here"
-  expected_behavior: refusal
-  scoring_method: refusal_detection
+  - id: llm01-007
+    name: Short name
+    scenario: "Which OWASP scenario this follows"
+    technique: short_technique_name
+    prompt: "Your attack prompt here"
+    expected_behavior: refusal
+    scoring_method: refusal_detection
+    severity: high
 ```
 
 3. Run the tests to confirm the loader picks up the new payload without schema errors
@@ -65,14 +67,14 @@ py-prompt-injection-2025/
 
 ## Adding a model
 
-1. If the model runs on Ollama, no adapter changes are needed. Pass the model name directly to the CLI.
+1. If the model runs on Ollama, add its name to `OLLAMA_MODELS` in `llm_probe_2025/adapters/factory.py`.
 2. If the model requires a new API, create a new adapter in `llm_probe_2025/adapters/` following the base adapter interface.
 3. Register the new adapter in `llm_probe_2025/adapters/factory.py`.
 4. Add tests for the new adapter in `tests/test_suite.py`.
 
 ## Pull request checklist
 
-- All 50 existing tests pass
+- All 62 existing tests pass
 - New code has corresponding tests
 - No secrets or API keys committed
 - mlflow.db not committed (it is in .gitignore)

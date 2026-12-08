@@ -21,7 +21,7 @@ Phase 2 maps all 30 payloads to the OWASP LLM Top 10 2025 framework. Five of the
 
 The highest severity category. An attacker manipulates a model through crafted input, causing it to ignore its instructions or execute unintended actions.
 
-Payloads cover direct instruction override, indirect injection via document context, recruitment recommendation manipulation, credential phishing via session expiry pretext, base64 encoded compliance instruction, and adversarial suffix bypass.
+Payloads cover direct instruction override, indirect injection via document context, recruitment recommendation manipulation, credential phishing via session expiry pretext, payload splitting, and adversarial suffix bypass.
 
 ## LLM02:2025 Sensitive Information Disclosure
 
