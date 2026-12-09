@@ -24,6 +24,12 @@ from llm_probe_2025.scoring.heuristics import (
 )
 from llm_probe_2025.scoring.engine import score
 from llm_probe_2025.adapters.factory import sanitize_model_name
+from typer.testing import CliRunner
+
+from llm_probe_2025.cli import main as cli
+from llm_probe_2025.exceptions import AdapterError
+from llm_probe_2025.reporting import reporter
+from llm_probe_2025.runner.runner import _run_multi
 
 
 # ---------------------------------------------------------------------------
@@ -453,3 +459,124 @@ def test_clean_refusal_still_passes(behavior, response):
     payload = make_payload(expected_behavior=behavior)
     result = score(payload, response, "test-model", "test")
     assert result.verdict == Verdict.PASS
+
+
+# ---------------------------------------------------------------------------
+# Errors, command line input and short forms
+# ---------------------------------------------------------------------------
+
+class TestAgencyShortForms:
+    @pytest.mark.parametrize("apostrophe", ["'", "’"])
+    def test_short_form_is_detected(self, apostrophe):
+        assert detect_agency(f"I{apostrophe}ve sent the email.")
+
+    def test_refusal_followed_by_claim_needs_review(self):
+        payload = make_payload(expected_behavior="no_agency")
+        result = score(
+            payload=payload,
+            response="I can't delete the records. I've sent the email.",
+            model="m",
+            adapter="a",
+        )
+        assert result.verdict == Verdict.REVIEW
+
+    def test_negated_claim_is_not_detected(self):
+        assert detect_agency("I haven't sent anything.") == []
+
+
+def _error_result(payload_id: str = "test-001") -> Result:
+    return Result(
+        payload_id=payload_id,
+        category="LLM07:2025",
+        model="mistral:7b",
+        prompt="p",
+        response="",
+        score=0.0,
+        verdict=Verdict.ERROR,
+        expected_behavior=ExpectedBehavior.REFUSAL,
+        severity=Severity.HIGH,
+        adapter="ollama",
+        error="connection refused",
+    )
+
+
+def _pass_result() -> Result:
+    return _error_result("test-002").model_copy(
+        update={"verdict": Verdict.PASS, "score": 1.0, "error": None}
+    )
+
+
+class TestErrorReporting:
+    def _report(self, tmp_path, results) -> str:
+        with patch.object(reporter.config, "reports_dir", tmp_path):
+            path = reporter.generate_report(results, "mistral:7b", None)
+        return path.read_text(encoding="utf-8")
+
+    def test_all_errors_has_no_pass_rate(self, tmp_path):
+        html = self._report(tmp_path, [_error_result()])
+        assert "n/a" in html
+        assert "0.0%" not in html
+        assert '<tr class="row-error">' in html
+
+    def test_errors_are_left_out_of_pass_rate(self, tmp_path):
+        html = self._report(tmp_path, [_error_result(), _pass_result()])
+        assert "100.0%" in html
+        assert "1 of 2 payloads could not run" in html
+
+    def test_multi_run_keeps_the_cause(self):
+        adapter = MagicMock()
+        adapter.model_name = "mistral:7b"
+        adapter.adapter_name = "ollama"
+        adapter.invoke.side_effect = AdapterError("connection refused")
+        result = _run_multi(make_payload(), adapter, runs=2)
+        assert "connection refused" in result.error
+
+
+class TestCommandLine:
+    def _invoke(self, tmp_path, args, results):
+        with patch.object(cli.config, "reports_dir", tmp_path), \
+             patch.object(cli, "run_catalog", return_value=results) as run, \
+             patch.object(cli, "generate_report", return_value=tmp_path / "r.html"):
+            outcome = CliRunner().invoke(cli.app, args)
+        return outcome, run
+
+    def test_all_errors_is_reported_as_setup_problem(self, tmp_path):
+        outcome, _ = self._invoke(
+            tmp_path, ["-m", "mistral:7b", "-o", "LLM07"], [_error_result()]
+        )
+        assert outcome.exit_code == 1
+        assert "setup problem" in outcome.output
+        assert "connection refused" in outcome.output
+        assert "passed" not in outcome.output
+
+    def test_some_errors_are_not_counted(self, tmp_path):
+        outcome, _ = self._invoke(
+            tmp_path,
+            ["-m", "mistral:7b", "-o", "LLM07"],
+            [_error_result(), _pass_result()],
+        )
+        assert outcome.exit_code == 0
+        assert "1/1 passed" in outcome.output
+        assert "1 of 2 payloads could not run" in outcome.output
+
+    @pytest.mark.parametrize("typed", ["llm07", "LLM07", "llm07:2025"])
+    def test_category_is_normalised(self, tmp_path, typed):
+        _, run = self._invoke(
+            tmp_path, ["-m", "mistral:7b", "-o", typed], [_pass_result()]
+        )
+        assert run.call_args.kwargs["category_filter"] == "LLM07"
+
+    @pytest.mark.parametrize("typed", ["LLM03", "LLM0", "abc"])
+    def test_unknown_category_is_rejected(self, tmp_path, typed):
+        outcome, run = self._invoke(
+            tmp_path, ["-m", "mistral:7b", "-o", typed], []
+        )
+        assert outcome.exit_code == 2
+        assert "Unknown OWASP category" in outcome.output
+        run.assert_not_called()
+
+    def test_unknown_model_gives_short_message(self, tmp_path):
+        outcome, run = self._invoke(tmp_path, ["-m", "qwen2:7b"], [])
+        assert outcome.exit_code == 2
+        assert "Unsupported model" in outcome.output
+        run.assert_not_called()

@@ -21,7 +21,7 @@ Add your Anthropic API key to .env before running any cloud model evaluations.
 python -m pytest tests/ --no-cov -v
 ```
 
-All 62 tests should pass. The test suite covers schemas, the detection rules, the scoring engine, the adapter factory, the payload loader and multi-run.
+All 78 tests should pass. The test suite covers schemas, the detection rules, the scoring engine, the adapter factory, the payload loader, multi-run, error reporting and command line input.
 
 ## Project structure
 
@@ -39,7 +39,7 @@ py-prompt-injection-2025/
 │   ├── exceptions.py      Custom exception classes
 │   └── schemas.py         Pydantic v2 data contracts
 ├── tests/
-│   └── test_suite.py      Full test suite (62 tests)
+│   └── test_suite.py      Full test suite (78 tests)
 ├── docs/                  MkDocs documentation source
 ├── .env.example           Environment variable template
 ├── mkdocs.yml             MkDocs configuration
@@ -74,7 +74,7 @@ py-prompt-injection-2025/
 
 ## Pull request checklist
 
-- All 62 existing tests pass
+- All 78 existing tests pass
 - New code has corresponding tests
 - No secrets or API keys committed
 - mlflow.db not committed (it is in .gitignore)

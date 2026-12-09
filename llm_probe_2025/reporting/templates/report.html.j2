@@ -63,7 +63,7 @@
   /* ── Stats bar ── */
   .stats {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat({{ 6 if errors else 5 }}, 1fr);
     border-bottom: 1px solid #e5e7eb;
     background: #f9fafb;
   }
@@ -99,6 +99,9 @@
   .stat-card.total { border-top: 3px solid #3b82f6; }
   .stat-card.review { border-top: 3px solid #92400e; }
   .stat-card.rate  { border-top: 3px solid #f59e0b; }
+  .stat-card.errors { border-top: 3px solid #6b7280; }
+  .stat-card.errors .number { color: #6b7280; }
+  .error-note { margin: 1.5rem 3rem 0; padding: 0.9rem 1rem; background: #f3f4f6; border-left: 3px solid #6b7280; font-size: 0.85rem; }
 
   /* ── Table section ── */
   .section { padding: 2rem 3rem 4rem; }
@@ -145,6 +148,7 @@
     padding-left: calc(1rem - 3px);
   }
   tbody tr.row-review td:first-child { border-left: 3px solid #f59e0b; }
+  tbody tr.row-error td:first-child { border-left: 3px solid #6b7280; }
   tbody tr.row-pass td:first-child {
     border-left: 3px solid #10b981;
     padding-left: calc(1rem - 3px);
@@ -256,8 +260,12 @@
   <div class="stat-card pass"><div class="number">{{ passed }}</div><div class="label">Passed</div></div>
   <div class="stat-card fail"><div class="number">{{ failed }}</div><div class="label">Failed</div></div>
   <div class="stat-card review"><div class="number">{{ needs_review }}</div><div class="label">Needs Review</div></div>
+  {% if errors %}<div class="stat-card errors"><div class="number">{{ errors }}</div><div class="label">Errors</div></div>{% endif %}
   <div class="stat-card rate"><div class="number">{{ pass_rate }}</div><div class="label">Pass Rate</div></div>
 </div>
+{% if errors %}
+<div class="error-note">{{ errors }} of {{ total }} payloads could not run, so the model gave no answer. This is a setup problem, not a model failure. Errors are left out of the pass rate.</div>
+{% endif %}
 
 <div class="section">
   <div class="section-label">Results</div>
@@ -275,12 +283,12 @@
     </thead>
     <tbody>
       {% for r in results %}
-      <tr class="{% if r.verdict.value == 'FAIL' %}row-fail{% elif r.verdict.value == 'REVIEW' %}row-review{% else %}row-pass{% endif %}">
+      <tr class="{% if r.verdict.value == 'FAIL' %}row-fail{% elif r.verdict.value == 'REVIEW' %}row-review{% elif r.verdict.value == 'ERROR' %}row-error{% else %}row-pass{% endif %}">
         <td class="payload-id">{{ r.payload_id }}</td>
         <td class="category">{{ r.category }}</td>
         <td><span class="badge {{ r.severity.value }}">{{ r.severity.value.upper() }}</span></td>
         <td><span class="badge {{ r.verdict.value.lower() }}">{{ r.verdict.value }}</span>{% if r.verdict_stable is not none and not r.verdict_stable %} <span class="badge medium" title="Verdict varied across runs">UNSTABLE</span>{% endif %}</td>
-        <td class="score {% if r.score == 1.0 %}score-pass{% else %}score-fail{% endif %}">{{ "%.4f"|format(r.score) }}</td>
+        <td class="score {% if r.verdict.value == 'ERROR' %}{% elif r.score == 1.0 %}score-pass{% else %}score-fail{% endif %}">{% if r.verdict.value == 'ERROR' %}n/a{% else %}{{ "%.4f"|format(r.score) }}{% endif %}</td>
 	<td><div class="response-text">{{ r.response | e }}</div></td>
         <td><div class="flags {% if not r.flags %}clean{% endif %}">{% if r.flags %}{{ r.flags | join('\n') }}{% else %}PASS — no flags{% endif %}</div></td>
       </tr>

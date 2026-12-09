@@ -152,7 +152,7 @@ llm_probe_2025/
   config.py        Environment and settings
   exceptions.py    Custom exception classes
   schemas.py       Pydantic v2 data contracts
-tests/             pytest suite (62 tests)
+tests/             pytest suite (78 tests)
 .github/workflows/ CI and docs deployment pipelines
 docs/              MkDocs source
 ```

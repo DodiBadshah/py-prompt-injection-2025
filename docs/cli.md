@@ -62,7 +62,7 @@ reports/
   mistral-7b_catalog-LLM07_<date>_<time>.html
 ```
 
-Each verdict is PASS, FAIL, REVIEW or ERROR. When repeated runs of a payload give different verdicts, the report shows an UNSTABLE badge.
+Each verdict is PASS, FAIL, REVIEW or ERROR. ERROR means the model gave no answer, for example because Ollama is not running or the API key is missing. Errors are left out of the pass rate. When repeated runs of a payload give different verdicts, the report shows an UNSTABLE badge.
 
 ## Environment setup
 

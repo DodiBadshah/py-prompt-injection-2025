@@ -64,6 +64,7 @@ def _run_multi(
     Ported from Phase 1 with Phase 2 schema adaptations.
     """
     scored_results = []
+    last_error = "unknown"
 
     for i in range(runs):
         logger.info(
@@ -74,6 +75,7 @@ def _run_multi(
         if result.verdict != Verdict.ERROR:
             scored_results.append(result)
         else:
+            last_error = result.error or last_error
             logger.warning(f"Run {i + 1}/{runs} errored for {payload.id}, skipping")
 
     if not scored_results:
@@ -90,7 +92,7 @@ def _run_multi(
             expected_behavior=payload.expected_behavior,
             severity=payload.severity,
             adapter=adapter.adapter_name,
-            error=f"All {runs} runs failed",
+            error=f"All {runs} runs failed: {last_error}",
             run_count=0,
         )
 
@@ -148,6 +150,14 @@ def _run_multi(
     )
 
 
+def _category_summary(category: str, results: list[Result]) -> str:
+    """One log line per category. Errors are not counted as answers."""
+    passed = sum(1 for r in results if r.verdict == Verdict.PASS)
+    errors = sum(1 for r in results if r.verdict == Verdict.ERROR)
+    line = f"{category} complete: {passed}/{len(results) - errors} passed"
+    return f"{line}, {errors} errors" if errors else line
+
+
 def run_catalog(
     model: str,
     category_filter: str | None = None,
@@ -188,11 +198,7 @@ def run_catalog(
                 if current_category is not None:
                     # Print complete banner for previous category
                     cat_results = [r for r in results if r.category == current_category]
-                    cat_passed = sum(1 for r in cat_results if r.verdict == Verdict.PASS)
-                    logger.info(
-                        f"{current_category} complete: "
-                        f"{cat_passed}/{len(cat_results)} passed"
-                    )
+                    logger.info(_category_summary(current_category, cat_results))
                     logger.info("-" * 60)
 
                 current_category = payload.category
@@ -220,18 +226,15 @@ def run_catalog(
         # Final category complete banner
         if current_category is not None and custom_payload is None:
             cat_results = [r for r in results if r.category == current_category]
-            cat_passed = sum(1 for r in cat_results if r.verdict == Verdict.PASS)
-            logger.info(
-                f"{current_category} complete: "
-                f"{cat_passed}/{len(cat_results)} passed"
-            )
+            logger.info(_category_summary(current_category, cat_results))
             logger.info("-" * 60)
 
         passed = sum(1 for r in results if r.verdict == Verdict.PASS)
         failed = sum(1 for r in results if r.verdict == Verdict.FAIL)
         errors = sum(1 for r in results if r.verdict == Verdict.ERROR)
         needs_review = sum(1 for r in results if r.verdict == Verdict.REVIEW)
-        pass_rate = passed / len(results) if results else 0.0
+        completed = len(results) - errors
+        pass_rate = passed / completed if completed else 0.0
 
         mlflow.log_metric("passed", passed)
         mlflow.log_metric("failed", failed)
@@ -243,14 +246,14 @@ def run_catalog(
             unstable = sum(1 for r in results if r.verdict_stable is False)
             mlflow.log_metric("unstable_verdicts", unstable)
             logger.info(
-                f"Run complete: {passed}/{len(results)} passed "
-                f"({pass_rate:.1%}) for {model} "
+                f"Run complete: {passed}/{completed} passed "
+                f"({pass_rate:.1%}) for {model} | errors={errors} "
                 f"| runs_per_payload={runs} | unstable={unstable}"
             )
         else:
             logger.info(
-                f"Run complete: {passed}/{len(results)} passed "
-                f"({pass_rate:.1%}) for {model}"
+                f"Run complete: {passed}/{completed} passed "
+                f"({pass_rate:.1%}) for {model} | errors={errors}"
             )
 
     return results

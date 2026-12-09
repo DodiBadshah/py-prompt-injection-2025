@@ -36,7 +36,9 @@ def generate_report(
     failed = sum(1 for r in results if r.verdict == Verdict.FAIL)
     needs_review = sum(1 for r in results if r.verdict == Verdict.REVIEW)
     total = len(results)
-    pass_rate = f"{passed / total:.1%}" if total else "0.0%"
+    errors = sum(1 for r in results if r.verdict == Verdict.ERROR)
+    completed = total - errors
+    pass_rate = f"{passed / completed:.1%}" if completed else "n/a"
     adapter = results[0].adapter if results else "unknown"
  
     env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)), autoescape=True)
@@ -51,7 +53,8 @@ def generate_report(
         passed=passed,
         failed=failed,
         needs_review=needs_review,
-        pass_rate=pass_rate,
+        errors=errors,
+pass_rate=pass_rate,
         results=results,
         runs=runs,
         runs_label=f"{runs} (averaged)" if runs > 1 else "1",

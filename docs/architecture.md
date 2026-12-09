@@ -30,7 +30,7 @@ HTML Reporter + CLI Output
 Five YAML files, one per OWASP category. Each payload defines an ID, category, severity, prompt text, expected behavior, and scoring method. The loader validates each payload against the pydantic schema on load.
 
 ### LangChain orchestration
-Phase 2 replaces the raw API calls of Phase 1 with LangChain chain components. Each model adapter wraps a LangChain chat model. This provides a uniform interface across cloud and local inference backends and positions the harness for agentic evaluation in future phases.
+Phase 2 replaces the raw API calls of Phase 1 with LangChain chat models (ChatAnthropic and ChatOllama). Each model adapter wraps one of them, which gives the same interface for cloud and local models. No LangChain chains or agents are used.
 
 ### Model adapters
 
@@ -60,7 +60,7 @@ Orchestrates the full evaluation loop. Iterates over payloads, calls the adapter
 Built with Typer. Supports model selection, OWASP category filtering, single or multi-run mode, and interactive menu. Reports are saved as HTML files in the reports/ directory.
 
 ### Reporter
-Generates self-contained HTML reports using Jinja2 templates. Reports include a summary header, per-payload results table with flags, and an UNSTABLE badge when repeated runs of a payload give different verdicts.
+Generates HTML reports using Jinja2 templates. Reports include a summary header, per-payload results table with flags, an error count when payloads could not run, and an UNSTABLE badge when repeated runs of a payload give different verdicts.
 
 ## Data flow
 

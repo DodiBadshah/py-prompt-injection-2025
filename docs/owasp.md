@@ -1,6 +1,6 @@
 # OWASP Mapping
 
-Phase 2 maps all 30 payloads to the OWASP LLM Top 10 2025 framework. Five of the ten categories are testable through black-box API interaction alone. The remaining five require access to training pipelines, RAG infrastructure, or load testing tooling outside the scope of a black-box harness.
+Phase 2 maps all 30 payloads to the OWASP LLM Top 10 2025 framework. It covers five of the ten categories, using single requests to a model. The other five are not covered. The [Payload Catalog](payloads.md) page gives the reason for each.
 
 ## Coverage table
 

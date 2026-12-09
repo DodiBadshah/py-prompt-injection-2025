@@ -8,8 +8,6 @@ A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 
 
 py-prompt-injection-2025 fires structured attack payloads at Anthropic models and local Ollama models and scores the responses with keyword rules. Doubtful answers are marked for a person to read. It tests for prompt injection, sensitive information disclosure, improper output handling, excessive agency, and system prompt leakage.
 
-Think of it as Nessus for LLMs, updated for the 2025 OWASP threat landscape.
-
 ## Key features
 
 - 30 attack payloads across 5 OWASP LLM Top 10 2025 categories
