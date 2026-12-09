@@ -13,7 +13,7 @@ Black-box prompt injection evaluation harness covering OWASP LLM Top 10 2023-24.
 - MLflow experiment tracking
 - GitHub Actions CI/CD
 - MkDocs documentation site
-- Published research paper with responsible disclosure findings
+- Published research paper and security advisory
 
 Live site: [dodibadshah.github.io/py-prompt-injection](https://dodibadshah.github.io/py-prompt-injection)
 

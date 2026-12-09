@@ -20,7 +20,7 @@ py-prompt-injection-2025 fires structured attack payloads at Anthropic models an
 
 ## Project status
 
-Phase 1 (py-prompt-injection) complete. OWASP LLM Top 10 2023-24 payload catalog, 7 models, 168 scored runs, responsible disclosure advisory published.
+Phase 1 (py-prompt-injection) complete. OWASP LLM Top 10 2023-24 payload catalog, 7 models, 168 scored runs, security advisory published.
 
 [View Phase 1 on GitHub](https://github.com/DodiBadshah/py-prompt-injection) · [View Phase 1 Docs](https://dodibadshah.github.io/py-prompt-injection)
 
